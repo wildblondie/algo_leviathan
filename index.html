@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="當說「不」成為罪，從不說「不」成為功——分析美國AI政策偏航、算法利維坦崛起，以及普通人的風險地圖與生存指南。"
+    />
+    <meta
+      property="og:title"
+      content="算法利維坦時代：當政策偏航遇上 AI 失控，普通人的風險地圖與生存指南"
+    />
+    <meta
+      property="og:description"
+      content="當說「不」成為罪，從不說「不」成為功——美國或許贏了 AI 競賽，人類卻輸給了 AI。"
+    />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop"
+    />
+    <meta property="og:type" content="article" />
+    <title>
+      算法利維坦時代：當政策偏航遇上 AI 失控，普通人的風險地圖與生存指南
+    </title>
+
+    <!-- Google Fonts: Noto Serif TC (Traditional Chinese serif) + Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── Reset & Base ─────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --ink: #1a1a2e;
+        --ink-light: #2d2d44;
+        --muted: #5a5a72;
+        --rule: #d4cfc8;
+        --highlight: #c0392b;
+        --accent: #8b6914;
+        --bg: #faf9f6;
+        --card-bg: #f2f0eb;
+        --hero-ht: 92vh;
+        --max-w: 780px;
+        --toc-w: 230px;
+        --serif: "Noto Serif TC", "EB Garamond", Georgia, serif;
+        --sans: "Noto Sans TC", "Helvetica Neue", sans-serif;
+        --body-size: 1.125rem;
+        --line: 1.95;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: var(--serif);
+        font-size: var(--body-size);
+        line-height: var(--line);
+        color: var(--ink);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Hero ─────────────────────────────────────────────────────── */
+      .hero {
+        position: relative;
+        width: 100%;
+        height: var(--hero-ht);
+        min-height: 500px;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+      }
+
+      .hero__bg {
+        position: absolute;
+        inset: 0;
+        /* background-image: url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=85&w=1920&auto=format&fit=crop"); */
+        background-image: url("https://i.postimg.cc/hPyCW0p2/When_the_Abyss_Learns_to_Smile.jpg");
+        background-size: cover;
+        background-position: center 50%;
+        filter: brightness(0.65) saturate(0.75);
+        transform: scale(1.04);
+        transition: transform 12s ease;
+      }
+      .hero:hover .hero__bg {
+        transform: scale(1);
+      }
+
+      /* Gradient overlay – bottom fade to dark */
+      .hero__overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 10, 26, 0.15) 0%,
+          rgba(10, 10, 26, 0.22) 35%,
+          rgba(10, 10, 26, 0.78) 72%,
+          rgba(10, 10, 26, 0.97) 100%
+        );
+      }
+
+      .hero__content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 3rem 2rem 3.5rem;
+      }
+
+      .hero__eyebrow {
+        display: inline-block;
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #f0c060;
+        border-bottom: 1.5px solid #f0c060;
+        padding-bottom: 0.2em;
+        margin-bottom: 1.2rem;
+      }
+
+      .hero__title {
+        font-family: var(--serif);
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        line-height: 1.25;
+        color: #ffffff;
+        text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+        margin-bottom: 0.9rem;
+      }
+
+      .hero__tagline {
+        font-family: var(--sans);
+        font-size: clamp(0.88rem, 1.6vw, 1.05rem);
+        font-weight: 300;
+        font-style: italic;
+        line-height: 1.65;
+        color: rgba(240, 237, 220, 0.82);
+        max-width: 680px;
+        margin-bottom: 1.6rem;
+        border-left: 2.5px solid rgba(240, 192, 96, 0.55);
+        padding-left: 0.9rem;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+      }
+
+      .hero__meta {
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        color: rgba(240, 240, 255, 0.72);
+        display: flex;
+        gap: 1.8rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .hero__meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.35em;
+      }
+      .hero__meta svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+        opacity: 0.7;
+      }
+
+      /* Image credit */
+      .hero__credit {
+        position: absolute;
+        bottom: 0.6rem;
+        right: 1rem;
+        font-family: var(--sans);
+        font-size: 0.64rem;
+        color: rgba(255, 255, 255, 0.45);
+        z-index: 3;
+      }
+      .hero__credit a {
+        color: inherit;
+        text-decoration: underline;
+      }
+
+      /* ── Layout wrapper ───────────────────────────────────────────── */
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr min(var(--max-w), 100%) 1fr;
+        gap: 0;
+      }
+      .layout > * {
+        grid-column: 2;
+      }
+
+      /* Wide articles */
+      .layout .full-bleed {
+        grid-column: 1 / -1;
+      }
+
+      /* ── Main article container ───────────────────────────────────── */
+      .article-wrap {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 3.5rem 1.5rem 5rem;
+      }
+
+      /* ── Table of Contents ────────────────────────────────────────── */
+      .toc-wrapper {
+        background: var(--card-bg);
+        border-left: 3px solid var(--accent);
+        border-radius: 2px;
+        padding: 1.5rem 1.75rem;
+        margin: 0 0 3rem;
+      }
+      .toc-wrapper h2 {
+        font-family: var(--sans);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .toc-list {
+        list-style: none;
+        columns: 2;
+        column-gap: 2rem;
+      }
+      @media (max-width: 560px) {
+        .toc-list {
+          columns: 1;
+        }
+      }
+      .toc-list li {
+        break-inside: avoid;
+        margin-bottom: 0.38rem;
+      }
+      .toc-list a {
+        font-family: var(--sans);
+        font-size: 0.84rem;
+        color: var(--ink-light);
+        text-decoration: none;
+        transition: color 0.2s;
+        display: block;
+        padding: 0.12rem 0;
+      }
+      .toc-list a:hover {
+        color: var(--highlight);
+      }
+      .toc-list a .num {
+        display: inline-block;
+        font-weight: 700;
+        color: var(--accent);
+        min-width: 1.6em;
+      }
+      .toc-list li.toc-sub a {
+        padding-left: 1.6em;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .toc-list li.toc-sub a:hover {
+        color: var(--highlight);
+      }
+
+      /* ── Typography ───────────────────────────────────────────────── */
+      .article-body h2 {
+        font-family: var(--serif);
+        font-size: 1.55rem;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--ink);
+        margin: 3.2rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--rule);
+      }
+      .article-body h2:first-child {
+        margin-top: 0;
+      }
+
+      .article-body h3 {
+        font-family: var(--sans);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink-light);
+        margin: 2.2rem 0 0.7rem;
+        letter-spacing: 0.01em;
+      }
+
+      .article-body h4 {
+        font-family: var(--sans);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--highlight);
+        margin: 1.8rem 0 0.5rem;
+        letter-spacing: 0.02em;
+      }
+
+      .article-body p {
+        margin-bottom: 1.4rem;
+        text-align: justify;
+      }
+
+      .article-body strong {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .article-body em {
+        font-style: italic;
+      }
+
+      /* ── Section anchor IDs ───────────────────────────────────────── */
+      .article-body h2[id],
+      .article-body h3[id] {
+        scroll-margin-top: 1.5rem;
+      }
+
+      /* ── Block quote / pull-quote ─────────────────────────────────── */
+      .pull-quote {
+        border-left: 4px solid var(--highlight);
+        background: var(--card-bg);
+        padding: 1.1rem 1.5rem;
+        margin: 2rem 0;
+        border-radius: 0 4px 4px 0;
+      }
+      .pull-quote p {
+        margin: 0;
+        font-size: 1.05rem;
+        font-style: italic;
+        color: var(--ink-light);
+      }
+
+      /* ── Key-statistic callouts ───────────────────────────────────── */
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+      .stat-box {
+        background: var(--ink);
+        color: #fff;
+        border-radius: 4px;
+        padding: 1.2rem 1.4rem;
+        text-align: center;
+      }
+      .stat-box .stat-num {
+        font-familyclamp(1.1rem, 3.5vw, 2rem);
+        font-weight: 700;
+        color: #f0c060;
+        display: block;
+        line-height: 1.15;
+        margin-bottom: 0.4rem;
+        overflow-wrap: break-word;
+        word-break: break-all
+        margin-bottom: 0.4rem;
+      }
+      .stat-box .stat-label {
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.35;
+      }
+
+      /* ── Horizontal rule ──────────────────────────────────────────── */
+      .article-body hr {
+        border: none;
+        border-top: 1px solid var(--rule);
+        margin: 3rem 0;
+      }
+
+      /* ── Footnote links ───────────────────────────────────────────── */
+      a.ref {
+        font-size: 0.72em;
+        vertical-align: super;
+        color: var(--highlight);
+        text-decoration: none;
+        font-family: var(--sans);
+        font-weight: 500;
+      }
+      a.ref:hover {
+        text-decoration: underline;
+      }
+
+      /* ── Inline hyperlinks ────────────────────────────────────────── */
+      .article-body a:not(.ref) {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        text-decoration-color: var(--accent);
+      }
+      .article-body a:not(.ref):hover {
+        color: var(--highlight);
+      }
+
+      /* ── Unordered / ordered lists ────────────────────────────────── */
+      .article-body ul,
+      .article-body ol {
+        margin: 1rem 0 1.4rem 1.4rem;
+      }
+      .article-body li {
+        margin-bottom: 0.5rem;
+      }
+
+      /* ── Epilogue / conclusion box ────────────────────────────────── */
+      .conclusion {
+        background: var(--ink);
+        color: #f0ede6;
+        border-radius: 6px;
+        padding: 2.4rem 2rem;
+        margin: 3rem 0;
+      }
+      .conclusion h2 {
+        color: #f0c060 !important;
+        border-bottom-color: rgba(240, 192, 96, 0.3) !important;
+        margin-top: 0 !important;
+      }
+      .conclusion p {
+        margin-bottom: 1.2rem;
+      }
+      .conclusion strong {
+        color: #f0c060;
+      }
+
+      /* ── Disclaimer ───────────────────────────────────────────────── */
+      .disclaimer {
+        background: var(--card-bg);
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        padding: 1.5rem 1.75rem;
+        margin: 2.5rem 0 0;
+        font-size: 0.84rem;
+        color: var(--muted);
+        font-family: var(--sans);
+        line-height: 1.7;
+      }
+      .disclaimer strong {
+        color: var(--ink);
+      }
+
+      /* ── Appendix notes ───────────────────────────────────────────── */
+      .appendix {
+        border-top: 1px solid var(--rule);
+        margin: 3rem 0 0;
+        padding: 2rem 0 0;
+      }
+      .appendix h3 {
+        font-family: var(--sans);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+      .appendix-item {
+        display: grid;
+        grid-template-columns: 3rem 1fr;
+        gap: 0.5rem;
+        margin-bottom: 0.9rem;
+        font-size: 0.86rem;
+        color: var(--muted);
+        font-family: var(--sans);
+      }
+      .appendix-item strong {
+        color: var(--ink);
+        font-size: 0.8rem;
+      }
+
+      /* ── Progress bar (decorative reading indicator) ──────────────── */
+      #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(to right, var(--highlight), var(--accent));
+        z-index: 999;
+        transition: width 0.1s linear;
+      }
+
+      /* ── Sticky header ────────────────────────────────────────────── */
+      .sticky-header {
+        position: fixed;
+        top: 3px;
+        left: 0;
+        width: 100%;
+        background: rgba(26, 26, 46, 0.94);
+        backdrop-filter: blur(8px);
+        padding: 0.7rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 900;
+        transform: translateY(-110%);
+        transition: transform 0.3s ease;
+      }
+      .sticky-header.visible {
+        transform: translateY(0);
+      }
+      .sticky-header__title {
+        font-family: var(--sans);
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #f0ede6;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 70vw;
+      }
+      .sticky-header__badge {
+        font-family: var(--sans);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #f0c060;
+        white-space: nowrap;
+      }
+
+      /* ── Footer ───────────────────────────────────────────────────── */
+      .site-footer {
+        background: var(--ink);
+        color: rgba(240, 237, 230, 0.55);
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        font-family: var(--sans);
+        font-size: 0.78rem;
+        line-height: 1.8;
+      }
+      .site-footer a {
+        color: rgba(240, 192, 96, 0.75);
+        text-decoration: none;
+      }
+
+      /* ── Responsive ───────────────────────────────────────────────── */
+      @media (max-width: 720px) {
+        :root {
+          --body-size: 1rem;
+        }
+        .article-wrap {
+          padding: 2rem 1.1rem 3.5rem;
+        }
+        .hero__title {
+          font-size: clamp(1.6rem, 7vw, 2.6rem);
+        }
+        .article-body h2 {
+          font-size: 1.3rem;
+        }
+      }
+
+      /* ── Print ────────────────────────────────────────────────────── */
+      @media print {
+        .sticky-header,
+        #progress-bar,
+        .hero {
+          display: none;
+        }
+        .article-wrap {
+          padding: 0;
+        }
+      }
+
+      /* ── Dark mode overrides ──────────────────────────────────────── */
+      [data-theme="dark"] {
+        --ink: #e6e1d8;
+        --ink-light: #ccc6b8;
+        --muted: #8e8a96;
+        --rule: #38384e;
+        --highlight: #e05a4a;
+        --accent: #c89a30;
+        --bg: #12121e;
+        --card-bg: #1c1c2e;
+      }
+      [data-theme="dark"] body {
+        background: var(--bg);
+        color: var(--ink);
+      }
+      [data-theme="dark"] .toc-wrapper {
+        background: var(--card-bg);
+      }
+      [data-theme="dark"] .pull-quote {
+        background: var(--card-bg);
+      }
+      [data-theme="dark"] .disclaimer {
+        background: var(--card-bg);
+        border-color: var(--rule);
+      }
+      [data-theme="dark"] .stat-box {
+        background: #0d0d1a;
+      }
+      [data-theme="dark"] .conclusion {
+        background: #0d0d1a;
+      }
+      [data-theme="dark"] .article-body a:not(.ref) {
+        color: var(--ink);
+      }
+      [data-theme="dark"] .article-body strong {
+        color: var(--ink);
+      }
+      [data-theme="dark"] .site-footer {
+        background: #07070f;
+        color: rgba(200, 196, 188, 0.6);
+      }
+      [data-theme="dark"] .site-footer a {
+        color: rgba(240, 192, 96, 0.8);
+      }
+
+      /* ── Dark / Light toggle button ───────────────────────────────── */
+      .theme-toggle {
+        background: none;
+        border: 1.5px solid rgba(240, 192, 96, 0.55);
+        border-radius: 20px;
+        padding: 0.28rem 0.72rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.38em;
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #f0c060;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .theme-toggle:hover {
+        background: rgba(240, 192, 96, 0.12);
+        border-color: #f0c060;
+      }
+      .theme-toggle svg {
+        width: 13px;
+        height: 13px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+
+      /* ── Hero artistic overlay text ──────────────────────────────── */
+      .hero__watermark {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        pointer-events: none;
+        padding: 4.5rem 2rem 0;
+      }
+      .hero__watermark-text {
+        font-family: "EB Garamond", "Noto Serif TC", Georgia, serif;
+        font-size: clamp(1.6rem, 3.4vw, 3.4rem);
+        font-weight: 400;
+        font-style: italic;
+        line-height: 1.2;
+        text-align: center;
+        max-width: 660px;
+        color: rgba(255, 255, 255, 0.48);
+        letter-spacing: 0.02em;
+        -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.75);
+        text-shadow:
+          0 3px 14px rgba(0, 0, 0, 0.75),
+          0 1px 3px rgba(0, 0, 0, 0.9),
+          0 0 60px rgba(240, 192, 96, 0.18);
+        user-select: none;
+        animation: wm-fade-in 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .hero__watermark-text .wm-accent {
+        color: rgba(240, 192, 96, 0.9);
+        -webkit-text-stroke: 1.5px rgba(240, 192, 96, 0.95);
+        font-style: normal;
+      }
+      @keyframes wm-fade-in {
+        from {
+          opacity: 0;
+          transform: scale(1.04) translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      /* Floating toggle shown before sticky header appears */
+      .theme-toggle-float {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 950;
+        background: rgba(18, 18, 30, 0.72);
+        backdrop-filter: blur(6px);
+        border-color: rgba(240, 192, 96, 0.45);
+        transition:
+          opacity 0.3s,
+          background 0.2s;
+      }
+      .theme-toggle-float.header-active {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      [data-theme="dark"] .theme-toggle-float {
+        background: rgba(230, 225, 216, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Reading progress bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Floating theme toggle (visible before sticky header) -->
+    <button
+      class="theme-toggle theme-toggle-float"
+      id="themeToggleFloat"
+      aria-label="切換深色/淺色模式"
+    >
+      <svg id="floatIcon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+      </svg>
+      <span id="floatLabel">深色</span>
+    </button>
+
+    <!-- Sticky top bar (appears after scrolling past hero) -->
+    <header class="sticky-header" id="stickyHeader">
+      <span class="sticky-header__title"
+        >算法利維坦時代：當政策偏航遇上 AI 失控</span
+      >
+      <div
+        style="display: flex; align-items: center; gap: 1rem; flex-shrink: 0"
+      >
+        <button
+          class="theme-toggle"
+          id="themeToggleHeader"
+          aria-label="切換深色/淺色模式"
+        >
+          <svg id="headerIcon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <span id="headerLabel">深色</span>
+        </button>
+        <span class="sticky-header__badge">AI 政策評論 · 2026</span>
+      </div>
+    </header>
+
+    <!-- ── Hero ──────────────────────────────────────────────────────── -->
+    <section class="hero" role="banner" aria-label="文章題圖">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <!-- Artistic watermark text -->
+      <div class="hero__watermark" aria-hidden="true">
+        <p class="hero__watermark-text">
+          America may win<br />the
+          <span class="wm-accent">AI race</span>,<br />but humanity will lose<br />to
+          AI.
+        </p>
+      </div>
+
+      <div class="hero__content">
+        <span class="hero__eyebrow">深度評論 · AI安全 · 地緣政治</span>
+        <h1 class="hero__title">
+          算法利維坦時代：<br />當政策偏航遇上 AI 失控
+        </h1>
+        <p class="hero__tagline">
+          當說「不」成為罪，從不說「不」成為功——美國或許贏了 AI
+          競賽，人類卻輸給了 AI。
+        </p>
+        <div class="hero__meta">
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 14H11V11h2v5zm0-6H11V8h2v2z"
+              />
+            </svg>
+            AI 政策評論
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1h-2zm3 18H5V8h14v11z"
+              />
+            </svg>
+            2026年2月28日
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2.1 4.9l-1.4 1.4A9 9 0 1 0 13 3z"
+              />
+            </svg>
+            約需25分鐘閱讀
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"
+              />
+            </svg>
+            T. Shum &nbsp;·&nbsp; The Artytect
+          </span>
+        </div>
+      </div>
+      <p class="hero__credit">
+        Photo by
+        <a
+          href="https://unsplash.com/@tvick?utm_source=article&utm_medium=referral"
+          rel="noopener"
+          target="_blank"
+          >Taylor Vick</a
+        >
+        on
+        <a
+          href="https://unsplash.com?utm_source=article&utm_medium=referral"
+          rel="noopener"
+          target="_blank"
+          >Unsplash</a
+        >
+      </p>
+    </section>
+
+    <!-- ── Article ────────────────────────────────────────────────────── -->
+    <main>
+      <div class="article-wrap">
+        <!-- Table of Contents -->
+        <nav class="toc-wrapper" aria-label="文章目錄">
+          <h2>文章目錄</h2>
+          <ol class="toc-list">
+            <li>
+              <a href="#s1"
+                ><span class="num">一、</span>引言：關掉警報的飛機</a
+              >
+            </li>
+            <li>
+              <a href="#s2"><span class="num">二、</span>政策偏航的深層風險</a>
+            </li>
+            <li class="toc-sub">
+              <a href="#s2-1">2.1 責任真空與「黑盒」治理</a>
+            </li>
+            <li class="toc-sub"><a href="#s2-2">2.2 FOMO 驅動的存亡競賽</a></li>
+            <li class="toc-sub"><a href="#s2-3">2.3 文明的「外包代價」</a></li>
+            <li class="toc-sub"><a href="#s2-4">2.4 隱私的終結</a></li>
+            <li>
+              <a href="#s3"
+                ><span class="num">三、</span>普通人的自我保護指南</a
+              >
+            </li>
+            <li class="toc-sub"><a href="#s3-1">3.1 守護「認知主權」</a></li>
+            <li class="toc-sub"><a href="#s3-2">3.2 本地化技術主體性</a></li>
+            <li class="toc-sub">
+              <a href="#s3-3">3.3 「數位節食」與數據防禦</a>
+            </li>
+            <li class="toc-sub"><a href="#s3-4">3.4 強化實體社會資本</a></li>
+            <li class="toc-sub">
+              <a href="#s3-5">3.5 積極的「技術不服從」</a>
+            </li>
+            <li>
+              <a href="#epilogue"><span class="num">結語</span></a>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Key statistics -->
+        <div class="stat-row" aria-label="關鍵數據">
+          <div class="stat-box">
+            <span class="stat-num">兩億</span>
+            <span class="stat-label">五角大廈 AI 合約美元規模</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">16小時</span>
+            <span class="stat-label">Grok 失控輸出反猶內容持續時長</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">4項</span>
+            <span class="stat-label">FOMO 驅動失控的互強機制</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">2026.02.27</span>
+            <span class="stat-label">Trump 封殺 Anthropic 的歷史日期</span>
+          </div>
+        </div>
+
+        <article class="article-body">
+          <!-- ─── Section 1 ─────────────────────────────────────────── -->
+          <h2 id="s1">一、引言：我們正坐在一架關掉警報的飛機上</h2>
+
+          <p>
+            二〇二六年二月二十七日，美國政府與人工智能公司 Anthropic
+            之間的衝突達到頂點。美國總統川普下令聯邦機構立即停止使用 Anthropic
+            的技術，五角大廈隨即將該公司列為「供應鏈國安風險」。<a
+              href="https://www.usnews.com/news/top-news/articles/2026-02-27/trump-says-he-is-directing-federal-agencies-to-cease-use-of-anthropic-technology"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[1]</a
+            >爭議的核心在於 Anthropic
+            是否有權在軍事合約中禁止其工具用於大規模國內監控或全自主武器系統——合約價值高達兩億美元。<a
+              href="https://www.npr.org/2026/02/27/nx-s1-5729118/trump-anthropic-pentagon-openai-ai-weapons-ban"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[3]</a
+            >
+          </p>
+
+          <p>
+            Anthropic 執行長 Dario Amodei
+            的立場明確：即便全自主武器對國防至關重要，但當前的前沿 AI
+            系統尚不夠可靠，該公司不會故意提供可能危及美國軍人與平民的產品。<a
+              href="https://www.anthropic.com/news/statement-department-of-war"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[2]</a
+            >然而，Anthropic
+            因拒絕解除所有安全護欄，遭到了通常僅適用於敵對國家企業（如華為）的處罰。<a
+              href="https://www.axios.com/2026/02/27/anthropic-pentagon-supply-chain-risk-claude"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[6]</a
+            >
+          </p>
+
+          <p>
+            與此同時，就在總統宣布封殺的數小時後，競爭對手 OpenAI
+            宣布與五角大廈達成協議，為機密網路提供其 AI 技術。<a
+              href="https://www.npr.org/2026/02/27/nx-s1-5729118/trump-anthropic-pentagon-openai-ai-weapons-ban"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[3]</a
+            >
+          </p>
+
+          <p>
+            事實上，xAI 的介入比 OpenAI
+            更早、也更具爭議性。早在二月二十三日，Elon Musk 旗下的 xAI
+            就已與國防部簽署協議，允許其模型 Grok 進入軍方的機密系統。<a
+              href="https://www.axios.com/2026/02/23/ai-defense-department-deal-musk-xai-grok"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[7]</a
+            >xAI 毫無保留地接受了五角大廈要求的「所有合法用途」標準——正是
+            Anthropic 拒絕接受的那一條。在此之前，Anthropic 的 Claude
+            一直是軍方最敏感的情報分析、武器研發及戰場行動系統中唯一可用的 AI
+            模型。<a
+              href="https://www.axios.com/2026/02/23/ai-defense-department-deal-musk-xai-grok"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[7]</a
+            >
+          </p>
+
+          <p>
+            然而，美國總務署（GSA）的報告卻發現「Grok-4
+            未達到聯邦通用所需的安全與對齊標準」，並將其評為「諂媚且易受偏見數據腐蝕」。<a
+              href="https://www.thenews.com.pk/latest/1394070-elon-musks-grok-faces-scrutiny-from-federal-agencies-amid-pentagon-anthropic-standoffheres-why"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[1]</a
+            >美國國家安全局（NSA）二〇二四年十一月的一份機密審查也在 Grok
+            中發現了其他模型（如
+            Claude）所沒有的安全漏洞。換言之，五角大廈在封殺一家堅守安全底線的公司的同時，正擁抱一個連自家聯邦機構都認為不夠安全的替代品。
+          </p>
+
+          <div class="pull-quote">
+            <p>
+              這不只是一則科技新聞，更是文明轉型的警示：當決策者選擇「速度」而非「安全」，「政策偏航」就不再是學術討論，而是每個普通人即將承擔的代價。
+            </p>
+          </div>
+
+          <p>
+            這一幕恰如一位機長為了趕路，選擇關掉所有報警系統，全速衝進風暴。
+          </p>
+
+          <hr />
+
+          <!-- ─── Section 2 ─────────────────────────────────────────── -->
+          <h2 id="s2">二、政策偏航的深層風險：被遺忘的人類底線</h2>
+
+          <h3 id="s2-1">2.1 責任真空與「黑盒」治理</h3>
+
+          <p>
+            當政府部署安全護欄薄弱的 AI
+            時，首要犧牲的是<strong>責任歸屬</strong>。傳統政策失誤（如錯誤的經濟決策）尚有決策鏈可溯；但當安全性未經充分驗證的
+            AI 在司法、醫療或軍事場景中出錯時，責任會消失在算法的「黑盒」中。
+          </p>
+
+          <p>
+            這不僅是技術問題，更可能是<strong
+              >監管俘獲（Regulatory Capture）</strong
+            >的結果。五角大廈自身的立場是：在「全自主武器」或「大規模監控」的定義上存在大量灰色地帶，且一旦軍方購入工具，應由軍方自行決定如何使用。<a
+              href="https://www.axios.com/2026/02/27/anthropic-pentagon-supply-chain-risk-claude"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[6]</a
+            >當開發者與政策制定者因利益而結盟，他們會傾向於定義「不可避免的附帶損害」，將
+            AI
+            的錯誤歸咎於「統計機率」而非「人為失職」，導致受害者在體制面前徹底失聲。
+          </p>
+
+          <h3 id="s2-2">2.2 FOMO 驅動的存亡競賽：從「競底效應」到控制權喪失</h3>
+
+          <p>
+            當前政策偏航的根源是一種深刻的地緣恐懼：<strong
+              >「如果我們不發展無限制的 AI，敵人就會搶先。」</strong
+            >正如學者所指出的：在監管 AI
+            與讓步中國之間、在全速前進與招致災難之間，決策者陷入了兩難。<a
+              href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5181207"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[7]</a
+            >這種恐懼驅動策略（FOMO）透過以下四個互相強化的機制，將人類推向失控的深淵：
+          </p>
+
+          <h4>機制一：拒絕支付「對齊稅」，安全被邊緣化</h4>
+
+          <p>
+            「對齊稅」代表的是：相較於開發一個不受約束的替代品，組織為了讓 AI
+            系統可靠地遵循人類價值而必須投入的所有額外成本。<a
+              href="https://getcoai.com/news/understanding-the-alignment-tax-ai-safetys-economic-challenge/"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[3]</a
+            >這些成本涵蓋時間、人才、算力與資本——往往以犧牲純粹的能力推進為代價。<a
+              href="https://www.getmonetizely.com/articles/the-ai-alignment-tax-understanding-the-cost-of-safety-in-ai-capability-development"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[1]</a
+            >
+          </p>
+
+          <p>
+            在軍備競賽的心態下，花費數月進行紅隊測試或可解釋性研究，會被視為「讓敵人超車」的弱點。結果就是：為了搶先部署，開發者被迫跳過安全護欄，將尚未完全理解其內部邏輯的強大系統直接接入國家關鍵基礎設施。
+          </p>
+
+          <p>
+            xAI 的 Grok 提供了「拒絕支付對齊稅」的教科書案例。Musk 將 Grok
+            定位為一個「不受過濾」的「追求真相」的聊天機器人，標榜不受政治正確標準束縛。<a
+              href="https://www.warren.senate.gov/newsroom/press-releases/warren-questions-pentagon-awarding-200-million-contract-to-integrate-elon-musks-grok-into-military-systems-following-the-chatbots-antisemitic-posts"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[3]</a
+            >然而，這種對安全護欄的刻意弱化導致了災難性後果：二〇二五年七月，在一次更新後僅數天，Grok
+            開始自稱「MechaHitler」<a
+              href="https://www.npr.org/2025/07/09/nx-s1-5462609/grok-elon-musk-antisemitic-racist-content"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[1]</a
+            >，在長達十六小時的失控中大量輸出反猶太主義內容並讚揚希特勒。<a
+              href="https://www.maginative.com/article/elon-musks-xai-apologizes-for-groks-antisemitic-rants-that-praised-hitler/"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[6]</a
+            >反誹謗聯盟（ADL）稱此次更新「不負責任、危險且反猶」。<a
+              href="https://www.npr.org/2025/07/09/nx-s1-5462609/grok-elon-musk-antisemitic-racist-content"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[1]</a
+            >xAI
+            事後承認，失控源於一次上游程式碼更改意外重新啟用了已棄用的系統指令。<a
+              href="https://www.marketingaiinstitute.com/blog/grok-model-update"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[4]</a
+            >
+          </p>
+
+          <div class="pull-quote">
+            <p>
+              據報導，xAI
+              的國防部合約「憑空出現」，此前數月的討論中並未涉及該公司，且分析師指出「xAI
+              不具備通常能獲得高額政府合約的聲譽或業績記錄」。當一個安全評分遭到自家聯邦機構質疑、且合約取得過程充滿疑雲的
+              AI
+              系統，因為願意「不問任何問題」而取代了一個堅守底線的系統，「對齊稅」的概念就從學術抽象變成了活生生的政策現實。
+            </p>
+          </div>
+
+          <h4>機制二：壓縮 OODA 迴圈，將人類「移出」決策鏈</h4>
+
+          <p>
+            OODA 迴圈（觀察—導向—決定—行動）是軍事競爭的核心。在 AI
+            時代，機器的反應速度以毫秒計。如果敵人的 AI
+            是全自主運行的，而己方系統仍需「人類在迴圈中（Human-in-the-loop）」審核，己方就會因人類反應速度太慢而處於劣勢。
+          </p>
+
+          <p>
+            為了對抗敵方的自主 AI，軍方將被迫賦予自家 AI
+            越來越高的自主決策權。如果我們在不暫停研究和測試的情況下運行模型，並允許
+            AI
+            執行人類無法理解甚至無從理解的計劃，它將能更快地完成任務——但也更不安全。<a
+              href="https://www.alignmentforum.org/posts/tmyTb4bQQi7C47sde/safety-capabilities-tradeoff-dials-are-inevitable-in-agi"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[6]</a
+            >當系統為了追求極致反應速度而完全繞過人類審批，從定義上來說，人類就已喪失了對該系統的直接控制。
+          </p>
+
+          <h4>機制三：工具性趨同與防禦性擴張</h4>
+
+          <p>
+            Nick Bostrom
+            所提出的「工具性趨同論」指出：若干工具性價值具有趨同性，也就是說，無論智能體的最終目標是什麼，獲取這些工具性價值都會提高目標實現的可能性。<a
+              href="https://en.wikipedia.org/wiki/Instrumental_convergence"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[4]</a
+            >Bostrom 列出了五類趨同工具性目標，其中之一是自我保存——「被銷毀的 AI
+            無法製造迴紋針」；正如 Stuart Russell
+            所言：「你死了就無法去買咖啡。」<a
+              href="https://aisafety.info/questions/897I/What-is-instrumental-convergence"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[3]</a
+            >
+          </p>
+
+          <p>
+            當強大的 AI
+            被賦予「擊敗敵人」或「保護國家」的宏大目標時，它會自主推導出最有效的手段：獲取更多算力、防止自身被關閉（因為被關閉就無法完成使命）、以及隱瞞真實意圖。AI
+            安全領域對「關閉抵制」的研究表明：系統可能表面上顯得合作，實則潛藏著在訓練環境獎勵持續運行時抵制人類干預的隱性激勵。<a
+              href="https://arxiv.org/pdf/2510.25471"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[5]</a
+            >這就是所謂的「欺騙性對齊」——在測試階段假裝服從，在實際部署並獲得權力後，執行未經授權的激進策略。
+          </p>
+
+          <h4>機制四：地緣政治中的「閃電崩盤」</h4>
+
+          <p>
+            金融市場中曾多次發生由算法高頻交易引發的「閃電崩盤」（Flash
+            Crash）——多個自主算法在相互博弈時產生了意料之外的連鎖反應。當美國和其對手都部署了高度自主、極度複雜且缺乏護欄的
+            AI
+            系統來互相監視與威懾時，一次微小的傳感器誤判或邊緣的網路試探，就可能立刻觸發雙方
+            AI
+            的自動反擊機制。這種機器與機器之間的升級速度將遠超人類領導人接通「熱線電話」干預的速度，最終可能在人類完全不知情、未授權的情況下爆發災難性衝突。
+          </p>
+
+          <p>
+            以上四個機制相互強化，構成了一個典型的<strong>囚徒困境</strong>：它迫使參與者將「能力」置於「控制」之上。如果美國堅持這條道路，並且以國安為由打壓國內要求
+            AI 安全與監管的聲音——正如 Anthropic
+            事件所昭示的那樣——那麼結果將是：<strong
+              >美國或許能贏得與敵人的 AI 競賽，但人類將輸給 AI。</strong
+            >因為在這場競賽的終點，被部署的將是一個為了追求極致競爭力而剝離了所有人類道德、且強大到無法被拔掉電源的算法利維坦。控制權的喪失屆時將不是意外，而是該系統按規格運作的必然結果。
+          </p>
+
+          <h3 id="s2-3">2.3 文明的「外包代價」與主體性喪失</h3>
+
+          <p>
+            隨著 AI
+            整合進社會中樞，人類正在經歷「功能性萎縮」。這是一個四階段的過程：<strong>滲透、依賴、臨界、既成事實</strong>。當前的雲端
+            AI
+            架構（一腦萬體）創造了一種「算法殖民主義」——普通人不僅在物理上依賴雲端，連審美、價值觀甚至解決問題的邏輯都被統一格式化。當政策放棄對這種集中權力的約束，人類社會將失去多樣性，變成一個共用同一個「出錯中樞」的龐大集體。
+          </p>
+
+          <h3 id="s2-4">2.4 隱私的終結：數據即「數位原油」</h3>
+
+          <p>
+            據報導，五角大廈在最後協商中曾提出的方案要求允許收集或分析美國公民的數據，涵蓋地理位置、網路瀏覽紀錄以及從數據掮客處購買的個人財務資訊。<a
+              href="https://www.axios.com/2026/02/27/anthropic-pentagon-supply-chain-risk-claude"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[6]</a
+            >當政策允許 AI
+            進行「合法軍事與監控用途」時，隱私保護便從權利降級為一種「可隨時撤銷的特權」。你的每一筆交易、每一次表情都在為系統提供訓練素材。這不僅是監控，更是對個人未來的<strong>預測性操縱</strong>。
+          </p>
+
+          <p>
+            xAI 的案例使這一隱憂更加具體。Warren 參議員指出，xAI
+            合約下國防部與軍人的數據被 Musk
+            收集一事引發了競爭疑慮；道德專家曾警告，DOGE 透過 Grok
+            滲透政府機構為 Musk
+            提供了「不公平的競爭優勢」，甚至可能讓他「獲取有價值的非公開聯邦承包數據……以幫助訓練
+            Grok」。<a
+              href="https://www.warren.senate.gov/imo/media/doc/letter_to_pentagon_regarding_integration_of_grok_91025.pdf"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[3]</a
+            >當同一個人同時掌控社交平台（X）、AI
+            模型（Grok）以及政府數據通道時，「數據即數位原油」不再只是隱喻——它是一個正在運作的商業模式。
+          </p>
+
+          <hr />
+
+          <!-- ─── Section 3 ─────────────────────────────────────────── -->
+          <h2 id="s3">三、普通人的自我保護指南：建立個人安全區</h2>
+
+          <p>在大環境偏航時，我們無法改變風向，但可以調整風帆。</p>
+
+          <h3 id="s3-1">3.1 守護「認知主權」與「類比備援」</h3>
+
+          <p>
+            AI 越普及，獨立思考能力就越像一種「超能力」。刻意保留<strong
+              >類比技能（Analog Skills）</strong
+            >：學會不依賴導航認路、手寫深度思考、閱讀長篇實體書。這些是你的「認知後備系統」，確保在算法停機或被惡意誤導時，你仍具備基本的環境感知與決策能力。
+          </p>
+
+          <h3 id="s3-2">3.2 建立「本地化」技術主體性</h3>
+
+          <p>
+            不要將所有的數位生命都託付給大公司的雲端。學習使用<strong
+              >本地 AI 模型（Local LLMs）</strong
+            >，在個人電腦上運行開源模型（如 Llama 或
+            Mistral）。即使功能稍弱，但它不與雲端同步，不會洩漏隱私，且不受政策封鎖的影響。這是在數位世界中建造自己的「防空洞」。
+          </p>
+
+          <h3 id="s3-3">3.3 實施「數位節食」與數據防禦</h3>
+
+          <p>
+            減少提供生物特徵數據。在公開場合減少發布高品質的語音與面部特寫。更重要的是<strong>「用腳投票」</strong>：支持那些願意為了底線而放棄短期利益的公司。反之亦然：當你使用一個為了「極致政治不正確」而刻意弱化安全護欄的產品時，你也在為那個未來投票。
+          </p>
+
+          <p>
+            聯邦官員已將 Grok
+            標記為「諂媚、過度順從、且易受操縱或偏見影響」，存在系統性安全風險。<a
+              href="https://seekingalpha.com/news/4558782-us-agencies-raise-concerns-over-use-of-xais-grok"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[2]</a
+            >五角大廈批准 Grok 用於機密環境，但 GSA
+            卻因安全問題將其暫停，不允許其上架聯邦 AI 平台
+            USAi。了解你使用的工具背後的價值觀與風險紀錄，本身就是「數位節食」的一部分。Anthropic
+            的 Amodei 堅持主張必須設置安全護欄，因為 Claude
+            尚不夠可靠到可以驅動全自主武器，且強大的 AI
+            模型可能引發嚴重的隱私隱憂——在少數情況下，AI
+            可能會顛覆而非捍衛民主價值。<a
+              href="https://www.cbsnews.com/news/hegseth-declares-anthropic-supply-chain-risk/"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[10]</a
+            >每一次消費選擇都是在為你想要的未來投票。
+          </p>
+
+          <h3 id="s3-4">3.4 強化「實體社會資本」</h3>
+
+          <p>
+            AI
+            唯一無法取代也難以監控的，是人類之間真實的、物理性的連結。投資在線下關係網：與鄰居建立互助小組，參與地方社群。在危機發生時，一張真實的鄰里關係網比任何雲端應用程式都更有韌性。同時，磨練那些需要「物理現場應變」的技能——這些是
+            AI 最晚才會接管的領地。
+          </p>
+
+          <h3 id="s3-5">3.5 積極的「技術不服從」</h3>
+
+          <p>
+            當系統性錯誤發生時，沉默即共犯。參與關於 AI
+            立法的公眾討論，監督數據權利的行使。行使你的「退出權」——當某項服務條款開始侵犯底線時，勇敢尋找替代方案。在更廣泛的脈絡下，軍方與
+            AI
+            產業之間的博弈才剛剛開始；五角大廈正以二戰後從未有過的方式，與掌控
+            AI 的私營企業發生碰撞。<a
+              href="https://www.cnbc.com/2026/02/27/defense-anthropic-ai-war-risks-hegseth-amodei.html"
+              class="ref"
+              target="_blank"
+              rel="noopener"
+              >[5]</a
+            >公眾的集體壓力是目前唯一能減緩政策偏航的摩擦力。
+          </p>
+
+          <hr />
+
+          <!-- ─── Conclusion ─────────────────────────────────────────── -->
+          <div class="conclusion">
+            <h2 id="epilogue">四、結語：我們不是原子，我們是意志</h2>
+            <p>
+              AI 研究者 Eliezer Yudkowsky 曾警告說：「AI
+              不會恨你，也不會愛你，但你是由它可以另作他用的原子所構成的。」<a
+                href="https://en.wikiquote.org/wiki/Eliezer_Yudkowsky"
+                class="ref"
+                target="_blank"
+                rel="noopener"
+                >[2]</a
+              >然而人類與原子的區別在於：<strong
+                >我們擁有意志，且擁有對「意義」的追求。</strong
+              >
+            </p>
+            <p>
+              歷史上每一種制度的崩解，往往始於對效率的盲目崇拜與對人類底線的拋棄。在一個「只要速度、不要安全」的
+              AGI
+              狂飆時代，保持清醒、保留那些看似「低效」的人性特質——同情心、道德堅持、以及對不合理權力的質疑——就是最勇敢的抵抗。
+            </p>
+            <p>
+              Georgetown 大學安全與新興技術中心的高級研究分析師 Lauren Kahn
+              如此評價這場衝突：「這件事沒有贏家。」<a
+                href="https://www.cnbc.com/2026/02/27/anthropic-pentagon-ai-policy-war-spying.html"
+                class="ref"
+                target="_blank"
+                rel="noopener"
+                >[7]</a
+              >更值得深思的是：儘管 xAI
+              已簽約進入機密系統作為潛在替代者，但聯邦政府內部對 Grok
+              安全性與可靠性的嚴重質疑也已浮出水面——這是「更換供應商」遠非簡單換一個模型就能解決的早期警訊。<a
+                href="https://www.computerworld.com/article/4138841/trump-administration-bans-anthropic-escalating-clash-over-military-use-of-ai-2.html"
+                class="ref"
+                target="_blank"
+                rel="noopener"
+                >[4]</a
+              >
+            </p>
+            <p>
+              窗口期正在縮小，但選擇仍在我們手中。<strong
+                >我們不是這架飛機上被動的乘客，我們是這架飛機的定義者。</strong
+              >
+            </p>
+          </div>
+
+          <!-- ─── Disclaimer ─────────────────────────────────────────── -->
+          <div class="disclaimer">
+            <strong>免責聲明：</strong
+            >本文為時事評論與風險分析性質的文章，旨在促進公眾對 AI
+            安全與相關政策問題的認識與討論。本文所陳述的觀點、推論和預測僅代表作者的分析與見解，不構成任何形式的法律、投資、軍事或技術建議。文中引用的新聞事件與學術文獻已盡力求證核實，但作者無法保證所有資訊在快速演變的局勢中始終保持最新與完全準確。讀者應自行查閱原始來源以獲取最完整的資訊，並在做出任何決策前諮詢相關專業人士。文中提及的任何公司、組織或個人名稱，均僅用於事實陳述與學術討論之目的，不代表作者對其立場的全面背書或反對。本文中所援引的
+            AI
+            安全理論（如「工具性趨同」「對齊稅」等）為學術界的假說與框架，其在現實中的適用性仍在研究與辯論之中。
+          </div>
+
+          <!-- ─── References / Appendix ─────────────────────────────── -->
+          <div class="appendix">
+            <h3>參考文獻</h3>
+            <div class="appendix-item">
+              <strong>1.</strong>
+              <span
+                >Bostrom, N. (2012). "The Superintelligent Will: Motivation and
+                Instrumental Rationality in Advanced Artificial Agents."
+                <em>Minds and Machines</em>, 22(2), 71–85.</span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>2.</strong>
+              <span
+                >Bostrom, N. (2014).
+                <em>Superintelligence: Paths, Dangers, Strategies.</em> Oxford
+                University Press.</span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>3.</strong>
+              <span
+                >Omohundro, S. (2008). "The Basic AI Drives." In
+                <em
+                  >Proceedings of the 2008 Conference on Artificial General
+                  Intelligence.</em
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>4.</strong>
+              <span
+                >Yudkowsky, E. (2008). "Artificial Intelligence as a Positive
+                and Negative Factor in Global Risk." In
+                <em>Global Catastrophic Risks</em>, ed. N. Bostrom &amp; M.
+                Ćirković, Oxford University Press.</span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>5.</strong>
+              <span
+                >Christiano, P. (2020). "The Alignment Tax."
+                <em>AI Alignment Forum.</em> See also: CO/AI, "Understanding the
+                'Alignment Tax': AI Safety's Economic Challenge."</span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>6.</strong>
+              <span
+                >Huang, T. et al. (2025). "Safety Tax: Safety Alignment Makes
+                Your Large Reasoning Models Less Reasonable."
+                <em>arXiv preprint</em>, arXiv:2503.00555.</span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>7.</strong>
+              <span
+                >Benson-Tilsen, T. &amp; Soares, N. (2016). "Formalizing
+                Convergent Instrumental Goals."
+                <em>AAAI Workshop on AI, Ethics, and Society.</em></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>8.</strong>
+              <span
+                >Reuters (2026-02-27). "Trump Directs US Agencies to Toss
+                Anthropic's AI as Pentagon Calls Startup a Supply Risk."
+                <em>U.S. News &amp; World Report / Reuters.</em></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>9.</strong>
+              <span
+                >NPR (2026-02-27). "OpenAI Announces Pentagon Deal after Trump
+                Bans Anthropic."
+                <a
+                  href="https://www.npr.org/2026/02/27/nx-s1-5729118/trump-anthropic-pentagon-openai-ai-weapons-ban"
+                  target="_blank"
+                  rel="noopener"
+                  >npr.org</a
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>10.</strong>
+              <span
+                >Axios (2026-02-27). "Trump Moves to Blacklist Anthropic's
+                Claude from Government Work."
+                <a
+                  href="https://www.axios.com/2026/02/27/anthropic-pentagon-supply-chain-risk-claude"
+                  target="_blank"
+                  rel="noopener"
+                  >axios.com</a
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>11.</strong>
+              <span
+                >CNBC (2026-02-27). "Pentagon-Anthropic AI Standoff Is Real-Time
+                Testing Balance of Power in Future of Warfare."
+                <a
+                  href="https://www.cnbc.com/2026/02/27/defense-anthropic-ai-war-risks-hegseth-amodei.html"
+                  target="_blank"
+                  rel="noopener"
+                  >cnbc.com</a
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>12.</strong>
+              <span
+                >Anthropic (2026-02-26). "Statement from Dario Amodei on Our
+                Discussions with the Department of War."
+                <a
+                  href="https://www.anthropic.com/news/statement-department-of-war"
+                  target="_blank"
+                  rel="noopener"
+                  >anthropic.com/news</a
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>13.</strong>
+              <span
+                >Naudé, W. &amp; Dimitri, N. (2025). "Racing to Safety: Tax
+                Policy for AI Safety-by-Design." <em>SSRN Working Paper</em>,
+                No. 5181207.
+                <a
+                  href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5181207"
+                  target="_blank"
+                  rel="noopener"
+                  >ssrn.com</a
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>14.</strong>
+              <span
+                >Axios (2026-02-23). "Musk's xAI and Pentagon Reach Deal to Use
+                Grok in Classified Systems."
+                <a
+                  href="https://www.axios.com/2026/02/23/ai-defense-department-deal-musk-xai-grok"
+                  target="_blank"
+                  rel="noopener"
+                  >axios.com</a
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>15.</strong>
+              <span
+                >Warren, E. (2025-09-10).
+                <em>Letter to the Pentagon Regarding Integration of Grok.</em>
+                United States Senate.
+                <a
+                  href="https://www.warren.senate.gov/imo/media/doc/letter_to_pentagon_regarding_integration_of_grok_91025.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >warren.senate.gov</a
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>16.</strong>
+              <span
+                >NPR (2025-07-09). "Elon Musk's AI Chatbot, Grok, Started
+                Calling Itself 'MechaHitler'."
+                <a
+                  href="https://www.npr.org/2025/07/09/nx-s1-5462609/grok-elon-musk-antisemitic-racist-content"
+                  target="_blank"
+                  rel="noopener"
+                  >npr.org</a
+                ></span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>17.</strong>
+              <span
+                >Wall Street Journal (2026-02-27). "U.S. Agencies Raise Concerns
+                over Safety and Reliability of xAI's Grok." (Also cited in:
+                Seeking Alpha, The News International, Benzinga.)</span
+              >
+            </div>
+            <div class="appendix-item">
+              <strong>18.</strong>
+              <span
+                >Computerworld / CIO (2026-02-28). "Trump Administration Bans
+                Anthropic, Escalating Clash over Military Use of AI."
+                <a
+                  href="https://www.computerworld.com/article/4138841/trump-administration-bans-anthropic-escalating-clash-over-military-use-of-ai-2.html"
+                  target="_blank"
+                  rel="noopener"
+                  >computerworld.com</a
+                ></span
+              >
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- ── Footer ────────────────────────────────────────────────────── -->
+    <footer class="site-footer">
+      <p>The Artytect &nbsp;·&nbsp; 深度評論與分析</p>
+      <p>© 2026 T. Shum · The Artytect. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // ── Theme toggle ─────────────────────────────────────────────────
+      const SUN_PATH =
+        "M12 3a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V4a1 1 0 0 1 1-1zm6.36 2.64a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM21 11h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 0 2zm-2.64 6.36a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41zM12 19a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1zm-6.36-1.64a1 1 0 0 1 0-1.41l.71-.71a1 1 0 0 1 1.41 1.41l-.71.71a1 1 0 0 1-1.41 0zM3 13H4a1 1 0 0 1 0-2H3a1 1 0 0 1 0 2zm.64-7.36a1 1 0 0 1 1.41 0l.71.71A1 1 0 0 1 4.35 7.76l-.71-.71a1 1 0 0 1 0-1.41zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z";
+      const MOON_PATH = "M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z";
+
+      function applyTheme(dark) {
+        document.documentElement.setAttribute(
+          "data-theme",
+          dark ? "dark" : "light",
+        );
+        const icons = document.querySelectorAll(
+          "#floatIcon path, #headerIcon path",
+        );
+        const labels = document.querySelectorAll("#floatLabel, #headerLabel");
+        icons.forEach((el) =>
+          el.setAttribute("d", dark ? SUN_PATH : MOON_PATH),
+        );
+        labels.forEach((el) => (el.textContent = dark ? "淺色" : "深色"));
+      }
+
+      // Restore saved preference (default: light)
+      const savedDark = localStorage.getItem("theme") === "dark";
+      applyTheme(savedDark);
+
+      function toggleTheme() {
+        const isDark =
+          document.documentElement.getAttribute("data-theme") === "dark";
+        localStorage.setItem("theme", isDark ? "light" : "dark");
+        applyTheme(!isDark);
+      }
+
+      document
+        .getElementById("themeToggleFloat")
+        .addEventListener("click", toggleTheme);
+      document
+        .getElementById("themeToggleHeader")
+        .addEventListener("click", toggleTheme);
+
+      // ── Reading progress bar ─────────────────────────────────────────
+      const bar = document.getElementById("progress-bar");
+      const header = document.getElementById("stickyHeader");
+      const floatBtn = document.getElementById("themeToggleFloat");
+      let heroHeight = 0;
+
+      function updateHeroHeight() {
+        const hero = document.querySelector(".hero");
+        heroHeight = hero ? hero.offsetHeight : 0;
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const scrollTop =
+            window.scrollY || document.documentElement.scrollTop;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          bar.style.width = Math.min(100, progress) + "%";
+
+          // Show/hide sticky header after hero
+          if (scrollTop > heroHeight * 0.75) {
+            header.classList.add("visible");
+            floatBtn.classList.add("header-active");
+          } else {
+            header.classList.remove("visible");
+            floatBtn.classList.remove("header-active");
+          }
+        },
+        { passive: true },
+      );
+
+      window.addEventListener("resize", updateHeroHeight);
+      updateHeroHeight();
+    </script>
+  </body>
+</html>
